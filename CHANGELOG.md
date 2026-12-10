@@ -2,6 +2,10 @@
 
 ## Sin publicar · Etapa 01
 
+- Entrega 01.3 con API NestJS, salud, configuración validada, Swagger, errores uniformes y registros sin datos de solicitudes.
+- Pruebas del backend ejecutables con el runner de Node.js e incorporadas a GitHub Actions.
+- Entrega 01.2 aprobada e integrada en main mediante el pull request #1.
+
 - Entrega 01.2 con npm workspaces, frontend en apps/web, ESLint, Prettier y GitHub Actions.
 - TypeScript 6.0 para cumplir la compatibilidad declarada por typescript-eslint.
 - Pruebas contra un servidor de producción aislado y guía de desarrollo.

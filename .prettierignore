@@ -7,3 +7,4 @@ coverage
 package-lock.json
 design/stitch
 stitch_plataforma_integral_de_servicios_mascotas
+.test-build

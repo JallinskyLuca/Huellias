@@ -11,7 +11,11 @@
 
 ## 01.2 · Monorepo y calidad
 
-Implementación preparada en una rama de funcionalidad para revisión. Incluye npm workspaces, frontend en `apps/web`, ESLint, Prettier y GitHub Actions. Consultar [el detalle y la evidencia de esta entrega](01.2-monorepo.md).
+Entrega aprobada e integrada en `main` mediante el [pull request #1](https://github.com/JallinskyLuca/Huellias/pull/1). Incluye npm workspaces, frontend en `apps/web`, ESLint, Prettier y GitHub Actions. Consultar [el detalle y la evidencia de esta entrega](01.2-monorepo.md).
+
+## 01.3 · Base del backend
+
+API NestJS en `apps/api`, configuración validada, salud, contrato de errores, registros de solicitud, Swagger y pruebas HTTP. Consultar [el alcance y las instrucciones de ejecución](01.3-backend.md). Se presenta para revisión antes de integrar.
 
 ## Entregas de infraestructura
 

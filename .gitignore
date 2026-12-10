@@ -18,3 +18,4 @@ test-results-final/
 Thumbs.db
 !.env.example
 /coverage/
+**/.test-build/
