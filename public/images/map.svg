@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 360 288" class="w-full h-full block" aria-hidden="true">
+            <rect width="360" height="288" fill="#E9F0EB"></rect>
+            <!-- Park blocks -->
+            <rect x="28" y="34" width="84" height="58" rx="10" fill="#CFE3D5"></rect>
+            <rect x="234" y="176" width="94" height="68" rx="10" fill="#CFE3D5"></rect>
+            <!-- City Streets -->
+            <path d="M0 105 L360 105 M0 165 L360 165 M0 235 L360 235" stroke="#FFFFFF" stroke-width="8"></path>
+            <path d="M125 0 L125 288 M220 0 L220 288 M305 0 L305 288" stroke="#FFFFFF" stroke-width="7"></path>
+            <path d="M0 45 L360 155" stroke="#FFFFFF" stroke-width="10"></path>
+            <!-- Coverage radius around user -->
+            <circle cx="176" cy="142" r="68" fill="#1F5E4B" fill-opacity="0.08" stroke="#1F5E4B" stroke-opacity="0.28" stroke-dasharray="4 4"></circle>
+          </svg>

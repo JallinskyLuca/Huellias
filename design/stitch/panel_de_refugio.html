@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patitas — Panel de Refugio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9822B',
+        'success': '#1B6E47',
+        'on-success': '#FFFFFF',
+        'success-container': '#D2F4E0',
+        'on-success-container': '#0B3D24',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C7',
+        'on-warning-container': '#4A2800',
+        'light-primary': '#004635',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5E4B',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8F4E00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE0C2',
+        'light-on-secondary-container': '#4C2700',
+        'light-tertiary': '#622D29',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD6',
+        'light-on-tertiary-container': '#411411',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#95D3BB',
+        'dark-primary': '#95D3BB',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F5E4B',
+        'dark-on-primary-container': '#97D5BD',
+        'dark-secondary': '#FFB77A',
+        'dark-on-secondary': '#4C2700',
+        'dark-secondary-container': '#AC5E00',
+        'dark-on-secondary-container': '#FFF7F3',
+        'dark-tertiary': '#FFB3AC',
+        'dark-on-tertiary': '#53211D',
+        'dark-tertiary-container': '#7E433E',
+        'dark-on-tertiary-container': '#FFB6AF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#404944',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404944',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#2B6955',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Fraunces:opsz,wght@9..144,500..700&amp;family=JetBrains+Mono:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header (Shared Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="../../public/patitas-192.png" alt="Logo Patitas" class="w-9 h-9 rounded-md object-cover border border-light-outline-variant">
+        <div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary block">Patitas</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-body-sm text-light-primary" aria-hidden="true">location_on</span>
+            Palermo, CABA
+          </span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-xl">
+
+      <!-- Shelter Identity & Quick Publish CTA -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <div class="flex items-center gap-gutter-xs">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Huellitas del Sur</h1>
+              <span class="material-symbols-outlined text-title-md text-light-primary" title="Refugio verificado" aria-hidden="true">verified</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Gestión rápida de adopciones y tránsitos</p>
+          </div>
+          <a href="../quick-publish/PublicarAlerta.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Publicar</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant text-center">
+          <div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary tabular-nums block">12</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">En adopción</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface tabular-nums block">5</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">En tránsito</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-secondary tabular-nums block">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Solicitudes</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Management Tabs -->
+      <div class="grid grid-cols-3 p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant" role="tablist">
+        <button data-stab="publicados" role="tab" aria-selected="true" type="button" class="stab-btn py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change">Publicados</button>
+        <button data-stab="solicitudes" role="tab" aria-selected="false" type="button" class="stab-btn py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">Solicitudes</button>
+        <button data-stab="transitos" role="tab" aria-selected="false" type="button" class="stab-btn py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">Tránsitos</button>
+      </div>
+
+      <!-- Tab 1: Publicados (1-tap status updates for low workload) -->
+      <section id="stab-publicados" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Actualización rápida</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Tocá el estado para cambiar</span>
+        </div>
+
+        <!-- Item 1: Luna -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="../../public/images/luna.webp" alt="Luna" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Luna · 2 años</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Actualizado hace 2 días · 2 postulantes</p>
+            </div>
+            <button type="button" aria-label="Editar ficha de Luna" class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-xs overflow-x-auto">
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">En adopción</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Reservada</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Adoptada</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pausar</button>
+          </div>
+        </article>
+
+        <!-- Item 2: Rocky -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="../../public/images/rocky.webp" alt="Rocky" class="w-16 h-16 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rocky · 5 meses</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Actualizado hoy · 1 postulante</p>
+            </div>
+            <button type="button" aria-label="Editar ficha de Rocky" class="w-9 h-9 rounded-full bg-light-surface-container-low flex items-center justify-center text-light-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-xs overflow-x-auto">
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">En adopción</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Reservado</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Adoptado</button>
+            <button type="button" class="status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Pausar</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tab 2: Solicitudes -->
+      <section id="stab-solicitudes" class="hidden flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Solicitudes recibidas</h2>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Camila Vega · Por Luna</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Departamento con balcón · Trabaja remoto</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">Contacto verificado</span>
+          </header>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            “Tuve perro 12 años y busco una compañera tranquila para pasear por Parque Centenario.”
+          </p>
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-md">Ver cuestionario</button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Aprobar contacto</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Tab 3: Tránsitos (with privacy safeguard) -->
+      <section id="stab-transitos" class="hidden flex flex-col gap-gutter-md">
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">lock</span>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            Los domicilios de hogares de tránsito están cifrados y solo son visibles para coordinadores autorizados.
+          </p>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sofía Martínez · Zona Palermo</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Disponible para tránsito de gatos o cachorros</p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container shrink-0">Activo</span>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../adoptions-home/InicioAdopciones.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">pets</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../services-map/MapaServicios.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Servicios</span>
+          </a>
+        </li>
+        <li>
+          <a href="../quick-publish/PublicarAlerta.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Publicar</span>
+          </a>
+        </li>
+        <li>
+          <a href="../user-profile/PerfilUsuario.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home_work</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Refugio</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const btns = document.querySelectorAll('.stab-btn');
+      const panels = {
+        publicados: document.getElementById('stab-publicados'),
+        solicitudes: document.getElementById('stab-solicitudes'),
+        transitos: document.getElementById('stab-transitos')
+      };
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-stab');
+          btns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'stab-btn py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change'
+              : 'stab-btn py-gutter-sm rounded-full text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change';
+          });
+          Object.keys(panels).forEach((k) => {
+            panels[k].classList.toggle('hidden', k !== target);
+          });
+        });
+      });
+
+      document.querySelectorAll('.status-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const row = pill.parentElement;
+          row.querySelectorAll('.status-pill').forEach((p) => {
+            p.className = 'status-pill px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          });
+          pill.className = 'status-pill px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

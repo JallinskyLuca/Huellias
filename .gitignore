@@ -1,0 +1,19 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.local
+.env*
+test-results-final/
+
+# Exportación original de Stitch con enlaces de acceso restringido
+/stitch_plataforma_integral_de_servicios_mascotas/
+/public/images/logo.jpeg
+*.pem
+*.key
+*.p12
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+!.env.example
