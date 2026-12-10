@@ -198,7 +198,7 @@ export default function Profile() {
                   info: String(f.get("info")),
                   image: file.size
                     ? await resizePhoto(file)
-                    : pet?.image || "/patitas-192.png",
+                    : pet?.image || "/huellia-192.png",
                 };
                 update({
                   pets: pet

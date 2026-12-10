@@ -236,7 +236,7 @@ export default function Publish() {
             </p>
           )}
           <button className="primary" disabled={busy}>
-            {edit ? "Guardar cambios" : "Publicar en Patitas"}
+            {edit ? "Guardar cambios" : "Publicar en Huellia"}
           </button>
           <small>
             Demostración local. La publicación se guarda solo en este

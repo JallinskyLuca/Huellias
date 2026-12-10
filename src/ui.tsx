@@ -227,9 +227,9 @@ export function Layout() {
             onClick={() => open("location")}
             aria-label={"Cambiar zona, " + data.zone}
           >
-            <img src="/patitas-192.png" alt="Logo Patitas" />
+            <img src="/huellia-192.png" alt="Logo Huellia" />
             <span>
-              <b>Patitas</b>
+              <b>Huellia</b>
               <small>
                 <Icon name="location_on" size={13} />
                 {data.zone}

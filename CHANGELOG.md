@@ -1,0 +1,12 @@
+# Historial de cambios
+
+## Sin publicar · Etapa 01
+
+- Se adoptó Huellia como nombre de la interfaz, el paquete y la PWA. Se conservan el logo, los colores, las tipografías y las claves locales de la demo.
+- Se incorporaron el plan de doce etapas, la guía de desarrollo y las decisiones iniciales de arquitectura.
+- Se agregó una prueba de identidad de la PWA y compatibilidad de favoritos.
+
+## v0.1.0 · Patitas
+
+- Primera versión del frontend con ocho pantallas, ejemplos locales, modo sin conexión y pruebas de navegación.
+- Referencias de Stitch adaptadas para usar imágenes del repositorio sin enlaces restringidos.

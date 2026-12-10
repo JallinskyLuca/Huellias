@@ -7,14 +7,14 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
       manifest: {
-        name: "Patitas",
-        short_name: "Patitas",
+        name: "Huellia",
+        short_name: "Huellia",
         lang: "es-AR",
         display: "standalone",
         theme_color: "#004635",
         background_color: "#F8FAF7",
         icons: [192, 512].map((size) => ({
-          src: "/patitas-" + size + ".png",
+          src: "/huellia-" + size + ".png",
           sizes: size + "x" + size,
           type: "image/png",
           purpose: size === 512 ? "any maskable" : "any",

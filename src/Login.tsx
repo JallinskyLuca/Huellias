@@ -44,9 +44,9 @@ export default function Login() {
         <Badge theme="gray">Comunidad segura</Badge>
       </div>
       <div className="row">
-        <img className="thumb" src="/patitas-192.png" alt="Patitas" />
+        <img className="thumb" src="/huellia-192.png" alt="Huellia" />
         <div>
-          <h1>Sumate a Patitas</h1>
+          <h1>Sumate a Huellia</h1>
           <small>Adopciones, tránsito, refugios y servicios locales</small>
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function Login() {
               Demo local. Usá datos ficticios. No se guardan el correo ni la
               contraseña.
             </small>
-            <button className="primary">Ingresar a Patitas</button>
+            <button className="primary">Ingresar a Huellia</button>
           </form>
           <small style={{ textAlign: "center" }}>o continuá con</small>
           <button
@@ -219,7 +219,7 @@ export default function Login() {
               <p>
                 {popup.startsWith("Recuperar")
                   ? "La recuperación por correo requiere el servidor de cuentas. Podés ingresar a la demo con cualquier correo y contraseña ficticios."
-                  : "Google no está conectado. Podés explorar Patitas con el perfil de demostración."}
+                  : "Google no está conectado. Podés explorar Huellia con el perfil de demostración."}
               </p>
               <button className="primary" onClick={enter}>
                 Entrar a la demo

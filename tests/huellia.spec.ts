@@ -66,7 +66,7 @@ test("Publicación con foto, edición y privacidad", async ({ page: p }) => {
   await p.getByLabel("Especie").selectOption("Gato");
   await p.locator("#area").fill("Belgrano, calle de ejemplo 1234");
   await p.locator("textarea").fill("Muy juguetona y sociable.");
-  await p.getByRole("button", { name: "Publicar en Patitas" }).click();
+  await p.getByRole("button", { name: "Publicar en Huellia" }).click();
   await expect(p.locator(".feed article").first()).toContainText("Mora");
   await expect(p.locator(".feed")).not.toContainText("1234");
   await p.reload();
@@ -158,5 +158,29 @@ test("GPS aproximado y selección manual de barrio", async ({
   await p.getByRole("button", { name: "Guardar zona" }).click();
   await expect(
     p.getByRole("button", { name: "Cambiar zona, Villa Crespo" }),
+  ).toBeVisible();
+});
+
+test("Huellia conserva la identidad de la PWA y los favoritos anteriores", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Huellia/);
+  await expect(page.getByAltText("Logo Huellia")).toBeVisible();
+  const manifest = await (
+    await page.request.get("/manifest.webmanifest")
+  ).json();
+  expect(manifest.name).toBe("Huellia");
+  for (const icon of manifest.icons) {
+    expect((await page.request.get(icon.src)).headers()["content-type"]).toBe(
+      "image/png",
+    );
+  }
+  await page.evaluate(() =>
+    localStorage.setItem("patitas:demo:1:favorites", JSON.stringify(["luna"])),
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("button", { name: /Quitar de favoritos a Luna/ }),
   ).toBeVisible();
 });

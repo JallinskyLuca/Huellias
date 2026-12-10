@@ -33,7 +33,7 @@ function App() {
   const { pathname } = useLocation();
   useEffect(() => {
     document.title =
-      (titles[pathname.split("/")[1]] || "Inicio y adopciones") + " · Patitas";
+      (titles[pathname.split("/")[1]] || "Inicio y adopciones") + " · Huellia";
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
