@@ -2,6 +2,10 @@
 
 ## Sin publicar · Etapa 01
 
+- Entrega 01.2 con npm workspaces, frontend en apps/web, ESLint, Prettier y GitHub Actions.
+- TypeScript 6.0 para cumplir la compatibilidad declarada por typescript-eslint.
+- Pruebas contra un servidor de producción aislado y guía de desarrollo.
+
 - Se adoptó Huellia como nombre de la interfaz, el paquete y la PWA. Se conservan el logo, los colores, las tipografías y las claves locales de la demo.
 - Se incorporaron el plan de doce etapas, la guía de desarrollo y las decisiones iniciales de arquitectura.
 - Se agregó una prueba de identidad de la PWA y compatibilidad de favoritos.

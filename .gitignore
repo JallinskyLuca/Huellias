@@ -8,7 +8,7 @@ test-results-final/
 
 # Exportación original de Stitch con enlaces de acceso restringido
 /stitch_plataforma_integral_de_servicios_mascotas/
-/public/images/logo.jpeg
+**/public/images/logo.jpeg
 *.pem
 *.key
 *.p12
@@ -17,3 +17,4 @@ test-results-final/
 .DS_Store
 Thumbs.db
 !.env.example
+/coverage/

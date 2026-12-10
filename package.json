@@ -1,33 +1,38 @@
 {
   "name": "huellia",
-  "private": true,
   "version": "0.1.0",
+  "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "playwright test"
+  "engines": {
+    "node": "24.x",
+    "npm": ">=11 <12"
   },
-  "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "@fontsource-variable/fraunces": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "idb-keyval": "^6.3.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+  "packageManager": "npm@11.13.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@huellia/web",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "preview": "npm run preview --workspace=@huellia/web --",
+    "test": "npm run test --workspace=@huellia/web --",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run lint && npm run format:check && npm run build"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
     "prettier": "^3.10.2",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
-    "vite-plugin-pwa": "^2.0.0"
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.75.0"
   },
   "overrides": {
     "workbox-build": {

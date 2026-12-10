@@ -14,7 +14,7 @@ Los cambios se guardan en el navegador mediante IndexedDB y localStorage. Usá d
 
 ## Desarrollo local
 
-Usamos Node.js 24, npm, React, TypeScript y Vite. No hacen falta claves ni servicios externos para la demo.
+Usamos Node.js 24, npm 11, React, TypeScript y Vite. No hacen falta claves ni servicios externos para la demo.
 
 ```sh
 git clone https://github.com/JallinskyLuca/Huellias.git
@@ -31,18 +31,20 @@ npm test
 npm run preview
 ```
 
-La compilación valida TypeScript y genera `dist/`. Playwright arranca una vista previa en el puerto 4173 o reutiliza la existente. Para probar el modo sin conexión, abrí la vista previa con conexión, esperá a que se registre el service worker y recargá sin red. Los datos de desarrollo y vista previa están separados por puerto.
+La compilación valida TypeScript y genera `apps/web/dist/`. Playwright arranca una vista previa aislada en el puerto 4187. Para probar el modo sin conexión, abrí la vista previa con conexión, esperá a que se registre el service worker y recargá sin red. Los datos de desarrollo y vista previa están separados por puerto.
 
 ## Estructura actual
 
-| Ruta | Contenido |
-| --- | --- |
-| `src/main.tsx` | Rutas y carga de pantallas |
-| `src/ui.tsx`, `src/styles.css` | Navegación, componentes e identidad |
-| `src/state.tsx` | Datos de prueba, persistencia local y ubicación aproximada |
-| `public/` | Íconos, mapa ilustrativo y fotografías de reemplazo generadas para la demo |
-| `tests/` | Recorridos de usuario con Playwright |
-| `design/stitch/` | Dos documentos y ocho referencias históricas de Patitas con imágenes locales |
-| `docs/` | Plan técnico y decisiones de arquitectura |
+| Ruta                                             | Contenido                                                                    |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `apps/web/src/main.tsx`                          | Rutas y carga de pantallas                                                   |
+| `apps/web/src/ui.tsx`, `apps/web/src/styles.css` | Navegación, componentes e identidad                                          |
+| `apps/web/src/state.tsx`                         | Datos de prueba, persistencia local y ubicación aproximada                   |
+| `apps/web/public/`                               | Íconos, mapa ilustrativo y fotografías de reemplazo generadas para la demo   |
+| `apps/web/tests/`                                | Recorridos de usuario con Playwright                                         |
+| `design/stitch/`                                 | Dos documentos y ocho referencias históricas de Patitas con imágenes locales |
+| `docs/`                                          | Plan técnico y decisiones de arquitectura                                    |
 
 El nombre comercial es **Huellia**. El repositorio se llama **Huellias**. El logo proviene del diseño original. Las fuentes son Fraunces, DM Sans y JetBrains Mono. Los íconos usan un subconjunto de [Material Symbols](https://github.com/google/material-design-icons) de Google, bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Consultá [CONTRIBUTING.md](CONTRIBUTING.md) para las herramientas de calidad y el flujo de revisión.
