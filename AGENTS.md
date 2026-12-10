@@ -4,6 +4,8 @@ La marca es Huellia y el repositorio se llama Huellias. Leer ROADMAP.md y docs/0
 
 - Trabajar una entrega por vez y conservar la documentación histórica de Stitch.
 - La web está en apps/web. Usar npm workspaces desde la raíz con Node.js 24 y npm 11.
+- La API está en apps/api. Compilar antes de probar. npm test ejecuta API y web, y test:api o test:web permiten probar una aplicación por separado.
+- En la API conservar ESM, imports locales con extensión .js y metadatos de decoradores. Nunca importar fixtures de pruebas desde src ni registrar datos personales en los logs.
 - Ejecutar npm run check y, para cambios de estructura o comportamiento, npm test después de compilar. Chrome debe estar disponible.
 - Mantener un solo package-lock.json en la raíz. No subir dependencias, dist, resultados de pruebas, secretos ni datos reales.
 - La demo almacena datos solo en el navegador. No presentar las verificaciones, los servicios o el mapa ilustrativo como información real.

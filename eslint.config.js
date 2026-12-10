@@ -9,6 +9,7 @@ export default [
     ignores: [
       "**/node_modules/**",
       "**/dist/**",
+      "**/.test-build/**",
       "**/test-results/**",
       "**/playwright-report/**",
       "design/**",

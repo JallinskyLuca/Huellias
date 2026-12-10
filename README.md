@@ -33,6 +33,12 @@ npm run preview
 
 La compilación valida TypeScript y genera `apps/web/dist/`. Playwright arranca una vista previa aislada en el puerto 4187. Para probar el modo sin conexión, abrí la vista previa con conexión, esperá a que se registre el service worker y recargá sin red. Los datos de desarrollo y vista previa están separados por puerto.
 
+## API de desarrollo
+
+El backend NestJS se ejecuta con `npm run dev:api`, o con `npm run start:api` después de compilar. Por defecto expone [salud](http://127.0.0.1:3001/api/v1/health) y [Swagger](http://127.0.0.1:3001/api/docs/). El archivo de ejemplo es `apps/api/.env.example`.
+
+`npm test` ejecuta las pruebas de la API y del frontend. `npm run test:api` y `npm run test:web` permiten ejecutarlas por separado. Las instrucciones, contratos y límites están en [la entrega 01.3](docs/01-arquitectura/01.3-backend.md). El frontend continúa usando datos locales hasta conectar el catálogo en la entrega 01.5.
+
 ## Estructura actual
 
 | Ruta                                             | Contenido                                                                    |
@@ -44,6 +50,8 @@ La compilación valida TypeScript y genera `apps/web/dist/`. Playwright arranca 
 | `apps/web/tests/`                                | Recorridos de usuario con Playwright                                         |
 | `design/stitch/`                                 | Dos documentos y ocho referencias históricas de Patitas con imágenes locales |
 | `docs/`                                          | Plan técnico y decisiones de arquitectura                                    |
+
+La API está organizada en `apps/api/src`, con módulos de salud, configuración y componentes HTTP comunes. Sus pruebas viven en `apps/api/tests`.
 
 El nombre comercial es **Huellia**. El repositorio se llama **Huellias**. El logo proviene del diseño original. Las fuentes son Fraunces, DM Sans y JetBrains Mono. Los íconos usan un subconjunto de [Material Symbols](https://github.com/google/material-design-icons) de Google, bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 

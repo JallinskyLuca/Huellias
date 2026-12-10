@@ -7,7 +7,7 @@ npm ci
 npm run dev
 ```
 
-La web vive en `apps/web`. npm workspaces permite agregar la API y bibliotecas compartidas cuando se implementen. Cada aplicación declara sus propias dependencias. Las herramientas comunes se instalan en la raíz.
+La web vive en `apps/web` y la API en `apps/api`. Cada aplicación declara sus propias dependencias. Las herramientas comunes se instalan en la raíz. La API usa ESM y metadatos de decoradores, compilados con TypeScript.
 
 ## Comandos de calidad
 
@@ -18,12 +18,18 @@ La web vive en `apps/web`. npm workspaces permite agregar la API y bibliotecas c
 | `npm run format:check` | Comprueba el formato sin editar archivos               |
 | `npm run typecheck`    | Valida los tipos de los workspaces                     |
 | `npm run check`        | Lint, formato y compilación                            |
-| `npm test`             | Prueba con Chrome la última compilación                |
+| `npm test`             | Prueba la API con Node.js y la web con Chrome          |
+| `npm run test:api`     | Ejecuta las pruebas de configuración y contratos HTTP  |
+| `npm run test:web`     | Ejecuta solo los recorridos del frontend               |
+| `npm run dev:api`      | Compila y reinicia la API en desarrollo                |
+| `npm run start:api`    | Inicia la última compilación de la API                 |
 | `npm run preview`      | Sirve la web compilada                                 |
 
 Para ejecutar los recorridos, instalá Google Chrome o ejecutá `npx playwright install chrome`. Primero compilá con `npm run build`. Playwright inicia su servidor de producción y rechaza reutilizar uno existente para evitar probar una compilación o aplicación equivocada. Los resultados y las trazas de fallos quedan en `apps/web/test-results/`.
 
 En GitHub Actions se instala desde cero con `npm ci` y se ejecuta la misma comprobación seguida de los recorridos. Se publica evidencia si hay fallos. El workflow dispone de permiso de lectura y no despliega la aplicación.
+
+La API escucha en 127.0.0.1:3001. Copiá `apps/api/.env.example` a `apps/api/.env` para cambiar el entorno. Los tests HTTP usan puertos temporales. La carpeta `apps/api/.test-build` contiene los fixtures compilados y nunca forma parte del arranque de producción. Consultar [el contrato del backend](docs/01-arquitectura/01.3-backend.md).
 
 ## Entregas
 

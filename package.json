@@ -17,11 +17,15 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "preview": "npm run preview --workspace=@huellia/web --",
-    "test": "npm run test --workspace=@huellia/web --",
+    "test": "npm run test:api && npm run test:web",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run format:check && npm run build"
+    "check": "npm run lint && npm run format:check && npm run build",
+    "dev:api": "npm run dev --workspace=@huellia/api",
+    "start:api": "npm run start --workspace=@huellia/api",
+    "test:web": "npm run test --workspace=@huellia/web --",
+    "test:api": "npm run test --workspace=@huellia/api --"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -27,10 +27,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      - name: Probar contratos HTTP y configuración de la API
+        run: npm run test:api
       - name: Instalar Chrome para Playwright
         run: npx playwright install --with-deps chrome
       - name: Probar la web de producción
-        run: npm test
+        run: npm run test:web
       - name: Conservar evidencia de pruebas fallidas
         if: failure()
         uses: actions/upload-artifact@v6
