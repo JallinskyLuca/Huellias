@@ -9,15 +9,19 @@
 - [x] Conservar las referencias de Stitch y documentar las limitaciones de la demo.
 - [x] Definir instalación, pruebas y criterios de aceptación.
 
-## Próximas entregas
+## 01.2 · Monorepo y calidad
 
-| Entrega | Trabajo | Evidencia de aceptación |
-| --- | --- | --- |
-| 01.2 | npm workspaces, traslado a `apps/web`, scripts raíz, lint, formato y GitHub Actions | Una copia limpia instala, compila y ejecuta las pruebas de la PWA desde la raíz |
-| 01.3 | API NestJS en `apps/api`, configuración por entorno, validación, OpenAPI, errores y registros sin datos privados | El endpoint de salud responde, los errores tienen formato estable y la documentación se genera desde el código |
-| 01.4 | PostgreSQL con PostGIS, Docker Compose, migraciones y datos de prueba | Arranque desde cero, migración repetible y consulta geográfica comprobada |
-| 01.5 | Primer catálogo de adopciones conectado a la API | Una ficha proviene de la base y la web distingue carga, falta de datos, error y desconexión |
-| 01.6 | Almacenamiento privado, observabilidad, copias de seguridad y recuperación | Probar permisos de archivos y restaurar una copia en un entorno aislado |
+Implementación preparada en una rama de funcionalidad para revisión. Incluye npm workspaces, frontend en `apps/web`, ESLint, Prettier y GitHub Actions. Consultar [el detalle y la evidencia de esta entrega](01.2-monorepo.md).
+
+## Entregas de infraestructura
+
+| Entrega | Trabajo                                                                                                          | Evidencia de aceptación                                                                                        |
+| ------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| 01.2    | npm workspaces, traslado a `apps/web`, scripts raíz, lint, formato y GitHub Actions                              | Una copia limpia instala, compila y ejecuta las pruebas de la PWA desde la raíz                                |
+| 01.3    | API NestJS en `apps/api`, configuración por entorno, validación, OpenAPI, errores y registros sin datos privados | El endpoint de salud responde, los errores tienen formato estable y la documentación se genera desde el código |
+| 01.4    | PostgreSQL con PostGIS, Docker Compose, migraciones y datos de prueba                                            | Arranque desde cero, migración repetible y consulta geográfica comprobada                                      |
+| 01.5    | Primer catálogo de adopciones conectado a la API                                                                 | Una ficha proviene de la base y la web distingue carga, falta de datos, error y desconexión                    |
+| 01.6    | Almacenamiento privado, observabilidad, copias de seguridad y recuperación                                       | Probar permisos de archivos y restaurar una copia en un entorno aislado                                        |
 
 ## Validación de 01.1
 

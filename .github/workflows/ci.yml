@@ -1,0 +1,41 @@
+name: Calidad de Huellia
+
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Formato, lint, compilación y recorridos
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Instalar Chrome para Playwright
+        run: npx playwright install --with-deps chrome
+      - name: Probar la web de producción
+        run: npm test
+      - name: Conservar evidencia de pruebas fallidas
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: evidencia-playwright
+          path: apps/web/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

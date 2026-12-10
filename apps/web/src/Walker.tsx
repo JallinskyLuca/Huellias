@@ -116,9 +116,9 @@ export default function Walker() {
             </small>
             <button
               className="primary"
-              onClick={() => {
+              onClick={async () => {
                 const booking = data.booking === slot ? "" : slot;
-                update({ booking });
+                if (!(await update({ booking }))) return;
                 open(false);
                 notify(
                   booking
