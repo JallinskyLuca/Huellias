@@ -84,6 +84,7 @@ test("Mapa, horario del paseo e historial", async ({ page: p }) => {
   await p.getByText("16:00", { exact: true }).click();
   await p.getByText(/Solicitar paseo de prueba/).click();
   await p.getByText("Confirmar horario").click();
+  await expect(p.getByRole("dialog")).not.toBeVisible();
   await p.goto("/perfil?tab=2");
   await expect(p.getByText(/Mateo Quiroga · 16:00/)).toBeVisible();
 });

@@ -286,10 +286,10 @@ export function Detail() {
             </p>
           ) : (
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
                 const form = new FormData(e.currentTarget);
-                update({
+                const saved = await update({
                   requests: [
                     {
                       id: crypto.randomUUID(),
@@ -303,7 +303,7 @@ export function Detail() {
                   ],
                   history: [cta(p) + " · " + p.title, ...data.history],
                 });
-                notify("Solicitud guardada en la demo local.");
+                if (saved) notify("Solicitud guardada en la demo local.");
               }}
             >
               {!alert && (

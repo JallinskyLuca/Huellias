@@ -116,7 +116,7 @@ export const initial = {
 type Data = typeof initial;
 type Store = {
   data: Data;
-  update: (patch: Partial<Data>) => void;
+  update: (patch: Partial<Data>) => Promise<boolean>;
   notify: (message: string) => void;
 };
 const Context = createContext<Store | null>(null);
@@ -141,21 +141,28 @@ export function Provider({ children }: { children: ReactNode }) {
       .catch(() => notify("No se pudo leer el almacenamiento local."))
       .finally(() => load(true));
   }, []);
-  function update(patch: Partial<Data>) {
+  async function update(patch: Partial<Data>) {
     current.current = { ...current.current, ...patch };
-    change(current.current);
     // Keep a heart tap durable even when the tab closes immediately.
     if (patch.favorites) {
       try {
         localStorage.setItem(favoriteKey, JSON.stringify(patch.favorites));
-        if (Object.keys(patch).length === 1) return;
+        if (Object.keys(patch).length === 1) {
+          change(current.current);
+          return true;
+        }
       } catch {
         // Fall through to IndexedDB in restricted browsing contexts.
       }
     }
-    set(key, current.current).catch(() =>
-      notify("No se pudieron guardar los cambios en este dispositivo."),
-    );
+    try {
+      await set(key, current.current);
+      change(current.current);
+      return true;
+    } catch {
+      notify("No se pudieron guardar los cambios en este dispositivo.");
+      return false;
+    }
   }
   useEffect(() => {
     if (notice) {

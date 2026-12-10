@@ -104,7 +104,7 @@ export default function Publish() {
           </div>
         </section>
         <form
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             const f = new FormData(e.currentTarget),
               field = (name: string) => String(f.get(name)).trim();
@@ -142,11 +142,12 @@ export default function Publish() {
                     : "adopcion",
               edited: true,
             };
-            update({
+            const saved = await update({
               listings: edit
                 ? data.listings.map((p) => (p.id === edit.id ? item : p))
                 : [item, ...data.listings],
             });
+            if (!saved) return;
             notify("Publicación guardada en este navegador.");
             go(edit ? "/refugio" : isAlert(item) ? "/?f=Perdidos" : "/", {
               replace: true,
