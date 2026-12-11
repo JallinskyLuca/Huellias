@@ -12,3 +12,5 @@ La marca es Huellia y el repositorio se llama Huellias. Leer ROADMAP.md y docs/0
 - Conservar las claves locales históricas hasta definir una migración explícita.
 - Actualizar CHANGELOG.md y la documentación de la entrega. Presentar el resultado para revisión antes de integrar una rama de funcionalidad.
 - No introducir paquetes o aplicaciones vacíos. Crear apps/api y paquetes compartidos cuando tengan una implementación.
+- La persistencia está en packages/database. Después de cambios SQL ejecutar test:db con Docker. No modificar migraciones aplicadas ni borrar volúmenes de desarrollo para resolver errores.
+- db:up genera contraseñas locales en infrastructure/database/.env. No imprimir ni subir los archivos .env. test:db usa un proyecto temporal independiente.

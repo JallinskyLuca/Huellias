@@ -39,6 +39,12 @@ El backend NestJS se ejecuta con `npm run dev:api`, o con `npm run start:api` de
 
 `npm test` ejecuta las pruebas de la API y del frontend. `npm run test:api` y `npm run test:web` permiten ejecutarlas por separado. Las instrucciones, contratos y límites están en [la entrega 01.3](docs/01-arquitectura/01.3-backend.md). El frontend continúa usando datos locales hasta conectar el catálogo en la entrega 01.5.
 
+## Base de desarrollo
+
+Con Docker activo, ejecutar `npm run db:up`, `npm run db:migrate`, `npm run db:seed` y `npm run db:check`. PostgreSQL y PostGIS quedan disponibles solo en `127.0.0.1:56432`. El primer arranque genera las credenciales locales y las guarda fuera de Git.
+
+`npm run db:down` conserva los datos del volumen. `npm run test:db` comprueba migraciones y consultas geográficas en una base temporal independiente. `npm test` incluye también las pruebas unitarias de persistencia y funciona sin Docker. Las instrucciones están en [la entrega 01.4](docs/01-arquitectura/01.4-postgresql-postgis.md).
+
 ## Estructura actual
 
 | Ruta                                             | Contenido                                                                    |
@@ -52,6 +58,8 @@ El backend NestJS se ejecuta con `npm run dev:api`, o con `npm run start:api` de
 | `docs/`                                          | Plan técnico y decisiones de arquitectura                                    |
 
 La API está organizada en `apps/api/src`, con módulos de salud, configuración y componentes HTTP comunes. Sus pruebas viven en `apps/api/tests`.
+
+El SQL, las consultas y las migraciones están en `packages/database`. Docker Compose y la gestión de las bases locales están en `infrastructure/database`.
 
 El nombre comercial es **Huellia**. El repositorio se llama **Huellias**. El logo proviene del diseño original. Las fuentes son Fraunces, DM Sans y JetBrains Mono. Los íconos usan un subconjunto de [Material Symbols](https://github.com/google/material-design-icons) de Google, bajo [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 
