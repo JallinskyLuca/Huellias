@@ -2,6 +2,47 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { img, useApp, resizePhoto } from "./state";
 import { Icon, Favorite, Badge, Modal, Tabs } from "./ui";
+import {
+  useCatalogItem,
+  asListing,
+  legacyIds,
+  CatalogError,
+  useOnline,
+} from "./catalog";
+function CatalogFavorite({ id }: { id: string }) {
+  const query = useCatalogItem(id, true),
+    online = useOnline();
+  const removed =
+    query.error instanceof CatalogError && query.error.status === 404;
+  const pet = !removed && query.data ? asListing(query.data.value) : undefined;
+  const name = pet?.title ?? "Ficha guardada";
+  return (
+    <article className="card between service">
+      <Link className="row flex" to={"/mascota/" + id}>
+        <img
+          className="thumb"
+          src={pet?.photos[0] ?? "/huellia-192.png"}
+          alt=""
+        />
+        <div>
+          <strong>{name}</strong>
+          <small>
+            {pet?.source ??
+              (query.isPending
+                ? "Cargando ficha…"
+                : removed
+                  ? "La ficha ya no está disponible"
+                  : "No se pudo actualizar la ficha")}
+          </small>
+          {pet && (!online || query.data?.cached) && (
+            <Badge theme="amber">Copia guardada</Badge>
+          )}
+        </div>
+      </Link>
+      <Favorite id={id} name={name} />
+    </article>
+  );
+}
 export default function Profile() {
   const { data, update, notify } = useApp(),
     [query, set] = useSearchParams(),
@@ -108,6 +149,11 @@ export default function Profile() {
             </Link>
           )}
           {data.favorites.map((id) => {
+            if (
+              legacyIds[id] ||
+              (id !== "mateo" && !data.listings.some((p) => p.id === id))
+            )
+              return <CatalogFavorite key={id} id={id} />;
             const p = data.listings.find((p) => p.id === id),
               name = p?.title || "Mateo Quiroga";
             return (

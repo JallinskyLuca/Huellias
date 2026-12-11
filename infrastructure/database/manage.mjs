@@ -6,9 +6,9 @@ import { spawnSync } from "node:child_process";
 const root = resolve(import.meta.dirname, "../..");
 const dir = import.meta.dirname;
 const action = process.argv[2];
-if (!["up", "down", "test"].includes(action))
+if (!["up", "down", "test", "catalog-test"].includes(action))
   throw new Error("Comando de base inválido.");
-const testing = action === "test";
+const testing = action === "test" || action === "catalog-test";
 const file = resolve(dir, testing ? ".env.test" : ".env");
 if (!existsSync(file)) {
   const content = [
@@ -79,9 +79,13 @@ else {
       status = run(
         process.execPath,
         [
-          "--test",
-          "--test-concurrency=1",
-          "packages/database/tests/database.integration.mjs",
+          ...(action === "catalog-test"
+            ? ["infrastructure/database/catalog-test.mjs"]
+            : [
+                "--test",
+                "--test-concurrency=1",
+                "packages/database/tests/database.integration.mjs",
+              ]),
         ],
         { env: { ...process.env, DATABASE_ENV: "test" } },
       );

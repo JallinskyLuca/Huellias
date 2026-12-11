@@ -12,6 +12,8 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/jetbrains-mono";
 import "./styles.css";
 import { Provider } from "./state";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+const queryClient = new QueryClient();
 import { Layout } from "./ui";
 import { Home, Detail } from "./Adoptions";
 const Services = lazy(() => import("./Services"));
@@ -65,9 +67,11 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
-    <Provider>
-      <App />
-    </Provider>
-  </BrowserRouter>,
+  <QueryClientProvider client={queryClient}>
+    <BrowserRouter>
+      <Provider>
+        <App />
+      </Provider>
+    </BrowserRouter>
+  </QueryClientProvider>,
 );

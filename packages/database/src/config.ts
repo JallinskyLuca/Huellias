@@ -11,8 +11,10 @@ export interface DatabaseConfig {
   ownerPassword?: string;
   appPassword: string;
 }
-export function loadDatabaseConfig(): DatabaseConfig {
-  const environment = process.env.DATABASE_ENV ?? "development";
+export function loadDatabaseConfig(
+  override?: DatabaseEnvironment,
+): DatabaseConfig {
+  const environment = override ?? process.env.DATABASE_ENV ?? "development";
   if (!["development", "test", "production"].includes(environment))
     throw new Error("DATABASE_ENV inválido.");
   const path = resolve(

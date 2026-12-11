@@ -42,3 +42,11 @@ Las referencias históricas de `design/stitch` se conservan sin aplicarles el fo
 El paquete de persistencia está en packages/database. Para cambios SQL, ejecutar npm run test:db además de npm run check y npm test. La integración requiere Docker y crea una base temporal independiente. No usar un reset del volumen de desarrollo para resolver errores.
 
 Iniciar el entorno con npm run db:up, migrar con npm run db:migrate, cargar ejemplos con npm run db:seed y verificar con npm run db:check. El comando npm run db:down conserva el volumen. Las migraciones aplicadas no se editan. Consultar docs/01-arquitectura/01.4-postgresql-postgis.md para configuración, permisos y reversión.
+
+## Catálogo conectado
+
+Para iniciar el circuito completo, preparar la base con db:up, db:migrate y db:seed, compilar con npm run build e iniciar la API con npm run start:api. En otra terminal ejecutar npm run dev. La web usa /api/v1 a través del proxy local de Vite.
+
+El orden de compilación es database, api y web. Después de cambios en el circuito de lectura ejecutar npm run test:catalog con Docker. Las pruebas habituales usan un contrato simulado, y las de tests-connected usan PostgreSQL y la API reales. Las publicaciones y solicitudes del navegador siguen siendo locales y no deben convertirse silenciosamente en escrituras públicas.
+
+Consultar docs/01-arquitectura/01.5-catalogo.md para los endpoints, filtros, variables públicas, caché y compatibilidad.

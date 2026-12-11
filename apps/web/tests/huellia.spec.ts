@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./support";
 const paths = [
   "/",
   "/servicios",
@@ -57,7 +57,7 @@ test("Filtros, favoritos persistentes, solicitud y aprobación", async ({
   await p.getByText("Publicados", { exact: true }).click();
   await p.getByText("Pausar").first().click();
   await p.getByRole("link", { name: "Inicio", exact: true }).click();
-  await expect(p.locator(".feed article")).toHaveCount(2);
+  await expect(p.locator(".feed article")).toHaveCount(3);
 });
 test("Publicación con foto, edición y privacidad", async ({ page: p }) => {
   await p.goto("/publicar");

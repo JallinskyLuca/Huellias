@@ -14,6 +14,13 @@ export default function Shelter() {
   ];
   return (
     <main className="dashboard">
+      <div className="box">
+        <b>Panel de demostración local</b>
+        <small>
+          Los cambios de estado y las solicitudes se guardan en este
+          dispositivo. No modifican las fichas del catálogo.
+        </small>
+      </div>
       <section className="card pad">
         <div className="between">
           <div>
@@ -118,9 +125,10 @@ export default function Shelter() {
                   <strong>
                     {r.name} · Por{" "}
                     {
-                      data.listings
-                        .find((p) => p.id === r.pet)
-                        ?.title.split(" ·")[0]
+                      (
+                        r.petTitle ??
+                        data.listings.find((p) => p.id === r.pet)?.title
+                      )?.split(" ·")[0]
                     }
                   </strong>
                   <small>{r.home}</small>

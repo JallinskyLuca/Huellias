@@ -14,15 +14,15 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@huellia/web",
-    "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build": "npm run build --workspace=@huellia/database && npm run build --workspace=@huellia/api && npm run build --workspace=@huellia/web",
+    "typecheck": "npm run build --workspace=@huellia/database && npm run typecheck --workspaces --if-present",
     "preview": "npm run preview --workspace=@huellia/web --",
     "test": "npm run test:db:unit && npm run test:api && npm run test:web",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run lint && npm run format:check && npm run build",
-    "dev:api": "npm run dev --workspace=@huellia/api",
+    "dev:api": "npm run build --workspace=@huellia/database && npm run dev --workspace=@huellia/api",
     "start:api": "npm run start --workspace=@huellia/api",
     "test:web": "npm run test --workspace=@huellia/web --",
     "test:api": "npm run test --workspace=@huellia/api --",
@@ -32,7 +32,8 @@
     "db:seed": "npm run build --workspace=@huellia/database && npm run seed --workspace=@huellia/database",
     "db:check": "npm run build --workspace=@huellia/database && npm run check --workspace=@huellia/database",
     "test:db": "npm run build --workspace=@huellia/database && node infrastructure/database/manage.mjs test",
-    "test:db:unit": "npm run build --workspace=@huellia/database && npm run test --workspace=@huellia/database"
+    "test:db:unit": "npm run build --workspace=@huellia/database && npm run test --workspace=@huellia/database",
+    "test:catalog": "node infrastructure/database/manage.mjs catalog-test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

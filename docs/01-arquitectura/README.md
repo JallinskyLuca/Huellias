@@ -19,7 +19,11 @@ Entrega aprobada e integrada mediante el [pull request #2](https://github.com/Ja
 
 ## 01.4 · PostgreSQL y PostGIS
 
-Persistencia inicial en `packages/database`, Docker Compose aislado, migraciones, datos demo y consultas de cercanía. Consultar [el alcance y las instrucciones de operación](01.4-postgresql-postgis.md). Se presenta para revisión antes de integrar.
+Entrega aprobada e integrada mediante el [pull request #3](https://github.com/JallinskyLuca/Huellias/pull/3). Persistencia inicial en `packages/database`, Docker Compose aislado, migraciones, datos demo y consultas de cercanía. Consultar [el alcance y las instrucciones de operación](01.4-postgresql-postgis.md).
+
+## 01.5 · Catálogo conectado
+
+Listado y detalle desde PostgreSQL mediante la API, con filtros, paginación, estados de carga y error, y caché pública para desconexión. Consultar [las instrucciones y el alcance](01.5-catalogo.md). Se presenta para revisión antes de integrar.
 
 ## Entregas de infraestructura
 

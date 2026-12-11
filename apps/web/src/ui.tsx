@@ -274,7 +274,7 @@ export function Layout() {
             .map((r) => (
               <p key={r.id}>
                 Contacto aprobado para{" "}
-                {data.listings.find((p) => p.id === r.pet)?.title}
+                {r.petTitle ?? data.listings.find((p) => p.id === r.pet)?.title}
               </p>
             ))}
           <Link className="link" to="/perfil?tab=2" onClick={() => open("")}>
