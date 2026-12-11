@@ -2,6 +2,14 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { useApp, isAlert, type Listing } from "./state";
 import { Icon, Favorite, Badge, Back } from "./ui";
+import {
+  useCatalog,
+  useCatalogItem,
+  asListing,
+  legacyIds,
+  CatalogError,
+} from "./catalog";
+import { CatalogState } from "./CatalogState";
 const actions = ["Adoptar", "Tránsito", "Perdidos", "Refugios"];
 const icons = ["pets", "volunteer_activism", "campaign", "home_work"];
 const filters = ["Todos", "Perros", "Gatos", "Tránsito"];
@@ -12,6 +20,14 @@ const cta = (p: Listing) =>
       ? "Ofrecer tránsito"
       : "Solicitar adopción";
 function Status({ pet: p }: { pet: Listing }) {
+  if (p.catalogId)
+    return (
+      <Badge theme={p.isDemo ? "amber" : "green"} icon="pets">
+        {p.isDemo ? "Ficha de ejemplo" : "En catálogo"}
+      </Badge>
+    );
+  if (!legacyIds[p.id])
+    return <Badge theme="gray">Solo en este dispositivo</Badge>;
   if (p.status)
     return (
       <Badge theme="gray">
@@ -60,11 +76,13 @@ function Card({ pet: p }: { pet: Listing }) {
         <p>{p.description}</p>
         <footer className="between line">
           <small>
-            {isAlert(p)
-              ? "Alerta vecinal"
-              : p.id === "milo"
-                ? "Alimento y vet incluidos"
-                : "Requiere contacto verificado"}
+            {p.catalogId
+              ? "Solicitud local de prueba"
+              : isAlert(p)
+                ? "Alerta vecinal"
+                : p.id === "milo"
+                  ? "Alimento y vet incluidos"
+                  : "Requiere contacto verificado"}
           </small>
           <Link
             className={p.type === "transito" ? "secondary" : "primary"}
@@ -82,9 +100,11 @@ export function Home() {
     [query, set] = useSearchParams(),
     filter = query.get("f") || "Todos",
     lost = filter === "Perdidos";
-  const available = data.listings.filter((p) => !p.status),
-    alert = available.find(isAlert);
-  const pets = available.filter(
+  const page = Math.max(1, Number(query.get("page")) || 1);
+  const catalog = useCatalog(filter, page);
+  const local = data.listings.filter((p) => !p.status && !legacyIds[p.id]);
+  const alert = local.find(isAlert);
+  const localPets = (page === 1 ? local : []).filter(
     (p) =>
       isAlert(p) === lost &&
       (lost ||
@@ -92,6 +112,10 @@ export function Home() {
         filter === p.species + "s" ||
         (filter === "Tránsito" && p.type === "transito")),
   );
+  const pets = [
+    ...localPets,
+    ...(catalog.data?.value.items.map(asListing) ?? []),
+  ];
   function choose(f: string) {
     set(f === "Todos" ? {} : { f }, { replace: true });
   }
@@ -125,7 +149,7 @@ export function Home() {
             <div>
               <b>
                 {alert.type === "perdido" ? "Perdido" : "Encontrado"}
-                {alert.id === "toby" ? " hace 2 h" : ""} · {alert.zone}
+                {" · Ejemplo local"} · {alert.zone}
               </b>
               <p>
                 {alert.id !== "toby" && alert.title + " · "}
@@ -139,18 +163,14 @@ export function Home() {
       <section className="stack">
         <div className="between end">
           <div>
-            <h1>
-              {lost ? "Perdidos y encontrados" : "En adopción cerca tuyo"}
-            </h1>
+            <h1>{lost ? "Perdidos y encontrados" : "En adopción"}</h1>
             <small>
               {lost
-                ? "Alertas de la comunidad en tu zona"
-                : "Refugios y rescatistas verificados en tu zona"}
+                ? "Publicaciones de búsqueda y ejemplos locales"
+                : "Conocé las mascotas y sus organizaciones"}
             </small>
           </div>
-          <code>
-            {pets.length} {pets.length === 1 ? "activo" : "activos"}
-          </code>
+          <code>{catalog.data?.value.total ?? 0} en catálogo</code>
         </div>
         <div className="chips">
           {lost ? (
@@ -178,12 +198,25 @@ export function Home() {
             ))
           )}
         </div>
+        <CatalogState
+          loading={catalog.isPending}
+          error={catalog.error}
+          hasData={!!catalog.data}
+          cached={catalog.data?.cached}
+          savedAt={catalog.data?.savedAt}
+          retry={() => {
+            void catalog.refetch();
+          }}
+        />
+        <small>
+          Publicaciones y solicitudes de prueba, guardadas en este dispositivo.
+        </small>
         <div className="feed">
           {pets.map((p) => (
             <Card key={p.id} pet={p} />
           ))}
         </div>
-        {!pets.length && (
+        {catalog.isSuccess && !pets.length && (
           <p>
             No hay publicaciones para este filtro.{" "}
             <button className="link" onClick={() => choose("Todos")}>
@@ -191,24 +224,68 @@ export function Home() {
             </button>
           </p>
         )}
+        {!!catalog.data && catalog.data.value.total > 12 && (
+          <nav className="catalog-pagination" aria-label="Páginas del catálogo">
+            <button
+              className="secondary"
+              disabled={page <= 1}
+              onClick={() =>
+                set({
+                  ...(filter === "Todos" ? {} : { f: filter }),
+                  page: String(page - 1),
+                })
+              }
+            >
+              Anterior
+            </button>
+            <span>Página {page}</span>
+            <button
+              className="secondary"
+              disabled={page * 12 >= catalog.data.value.total}
+              onClick={() =>
+                set({
+                  ...(filter === "Todos" ? {} : { f: filter }),
+                  page: String(page + 1),
+                })
+              }
+            >
+              Siguiente
+            </button>
+          </nav>
+        )}
       </section>
     </main>
   );
 }
 export function Detail() {
-  const { id } = useParams(),
-    { data, update, notify } = useApp(),
-    p = data.listings.find((p) => p.id === id);
+  const { id = "" } = useParams(),
+    { data, update, notify } = useApp();
+  const local = data.listings.find((p) => p.id === id && !legacyIds[p.id]);
+  const catalog = useCatalogItem(id, !local);
+  const unavailable =
+    catalog.error instanceof CatalogError && catalog.error.status === 404;
+  const p =
+    local ??
+    (!unavailable && catalog.data ? asListing(catalog.data.value) : undefined);
   const [photo, select] = useState(0);
   if (!p)
     return (
-      <main>
-        <Link to="/">Volver al inicio</Link>Publicación no disponible.
-      </main>
+      <>
+        <Back title="Ficha de mascota" />
+        <main>
+          <CatalogState
+            loading={catalog.isPending}
+            error={catalog.error}
+            retry={() => {
+              void catalog.refetch();
+            }}
+          />
+        </main>
+      </>
     );
   const alert = isAlert(p),
-    luna = id === "luna",
-    request = data.requests.find((r) => r.pet === id && r.id !== "camila");
+    luna = id === "luna" && !p.catalogId,
+    request = data.requests.find((r) => r.pet === p.id && r.id !== "camila");
   const details = luna
     ? [
         ["Tamaño", p.size],
@@ -233,6 +310,20 @@ export function Detail() {
       >
         <Favorite id={p.id} name={p.title} />
       </Back>
+      {!local && (
+        <div className="wrap">
+          <CatalogState
+            loading={catalog.isPending}
+            error={catalog.error}
+            hasData={!!catalog.data}
+            cached={catalog.data?.cached}
+            savedAt={catalog.data?.savedAt}
+            retry={() => {
+              void catalog.refetch();
+            }}
+          />
+        </div>
+      )}
       <main className="split">
         <section className="stack">
           <div className="cover card">
@@ -274,7 +365,7 @@ export function Detail() {
         <section className="card stack pad">
           <div className="between">
             <h3>{cta(p)}</h3>
-            <Badge>Contacto verificado</Badge>
+            <Badge theme="gray">Solicitud local de prueba</Badge>
           </div>
           {p.status !== 0 ? (
             <p>Esta publicación ya no recibe solicitudes.</p>
@@ -294,6 +385,7 @@ export function Detail() {
                     {
                       id: crypto.randomUUID(),
                       pet: p.id,
+                      petTitle: p.title,
                       name: data.name,
                       home: String(form.get("home") || "Aviso vecinal"),
                       message: String(form.get("message")),

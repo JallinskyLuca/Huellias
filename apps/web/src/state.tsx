@@ -21,6 +21,8 @@ export type Listing = {
   size: string;
   status: number;
   edited?: boolean;
+  catalogId?: string;
+  isDemo?: boolean;
 };
 export const img = (id: string) => "/images/" + id + ".webp";
 const seed: Listing[] = [
@@ -98,6 +100,7 @@ export const initial = {
     {
       id: "camila",
       pet: "luna",
+      petTitle: undefined as string | undefined,
       name: "Camila Vega",
       home: "Departamento con balcón · Trabaja remoto",
       message:

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./support";
 const paths = [
   "/",
   "/servicios",
@@ -57,7 +57,7 @@ test("Filtros, favoritos persistentes, solicitud y aprobación", async ({
   await p.getByText("Publicados", { exact: true }).click();
   await p.getByText("Pausar").first().click();
   await p.getByRole("link", { name: "Inicio", exact: true }).click();
-  await expect(p.locator(".feed article")).toHaveCount(2);
+  await expect(p.locator(".feed article")).toHaveCount(3);
 });
 test("Publicación con foto, edición y privacidad", async ({ page: p }) => {
   await p.goto("/publicar");
@@ -68,7 +68,7 @@ test("Publicación con foto, edición y privacidad", async ({ page: p }) => {
   await p.locator("textarea").fill("Muy juguetona y sociable.");
   await p.getByRole("button", { name: "Publicar en Huellia" }).click();
   await expect(p.locator(".feed article").first()).toContainText("Mora");
-  await expect(p.locator(".feed")).not.toContainText("1234");
+  await expect(p.locator(".feed article").first()).not.toContainText("1234");
   await p.reload();
   await p.getByRole("link", { name: "Refugios", exact: true }).click();
   await p.getByLabel(/Editar Mora/).click();

@@ -37,6 +37,8 @@ jobs:
         run: npx playwright install --with-deps chrome
       - name: Probar la web de producción
         run: npm run test:web
+      - name: Probar catálogo conectado de PostgreSQL al navegador
+        run: npm run test:catalog
       - name: Conservar evidencia de pruebas fallidas
         if: failure()
         uses: actions/upload-artifact@v6

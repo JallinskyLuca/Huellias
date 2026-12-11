@@ -2,6 +2,11 @@
 
 ## Sin publicar · Etapa 01
 
+- Entrega 01.5 con catálogo público de lectura, filtros, paginación y detalle conectado a PostgreSQL.
+- Estado remoto con TanStack Query, caché pública separada y estados de carga, vacío, error y desconexión.
+- Compatibilidad de enlaces y favoritos anteriores. Los flujos de escritura se mantienen como pruebas locales.
+- Entrega 01.4 aprobada e integrada mediante el pull request #3.
+
 - Entrega 01.4 con PostgreSQL 18, PostGIS 3.7, Docker Compose, migraciones transaccionales con checksum y datos demo repetibles.
 - Consultas de cercanía parametrizadas e índices geográficos, cuenta de lectura y pruebas contra una base temporal real.
 - Entrega 01.3 aprobada e integrada en main mediante el pull request #2.

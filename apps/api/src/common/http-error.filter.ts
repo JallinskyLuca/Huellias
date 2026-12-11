@@ -17,6 +17,10 @@ const errors: Record<number, [string, string]> = {
   413: ["PAYLOAD_TOO_LARGE", "El contenido supera el tamaño permitido."],
   415: ["UNSUPPORTED_MEDIA_TYPE", "El formato enviado no está permitido."],
   429: ["TOO_MANY_REQUESTS", "Esperá antes de volver a intentar."],
+  503: [
+    "SERVICE_UNAVAILABLE",
+    "El catálogo no está disponible. Volvé a intentar en unos momentos.",
+  ],
 };
 @Catch()
 export class HttpErrorFilter implements ExceptionFilter {
