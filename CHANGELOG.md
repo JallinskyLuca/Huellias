@@ -2,6 +2,10 @@
 
 ## Sin publicar · Etapa 01
 
+- Entrega 01.4 con PostgreSQL 18, PostGIS 3.7, Docker Compose, migraciones transaccionales con checksum y datos demo repetibles.
+- Consultas de cercanía parametrizadas e índices geográficos, cuenta de lectura y pruebas contra una base temporal real.
+- Entrega 01.3 aprobada e integrada en main mediante el pull request #2.
+
 - Entrega 01.3 con API NestJS, salud, configuración validada, Swagger, errores uniformes y registros sin datos de solicitudes.
 - Pruebas del backend ejecutables con el runner de Node.js e incorporadas a GitHub Actions.
 - Entrega 01.2 aprobada e integrada en main mediante el pull request #1.

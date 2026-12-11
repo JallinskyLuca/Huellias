@@ -15,7 +15,11 @@ Entrega aprobada e integrada en `main` mediante el [pull request #1](https://git
 
 ## 01.3 · Base del backend
 
-API NestJS en `apps/api`, configuración validada, salud, contrato de errores, registros de solicitud, Swagger y pruebas HTTP. Consultar [el alcance y las instrucciones de ejecución](01.3-backend.md). Se presenta para revisión antes de integrar.
+Entrega aprobada e integrada mediante el [pull request #2](https://github.com/JallinskyLuca/Huellias/pull/2). API NestJS en `apps/api`, configuración validada, salud, contrato de errores, registros de solicitud, Swagger y pruebas HTTP. Consultar [el alcance y las instrucciones de ejecución](01.3-backend.md).
+
+## 01.4 · PostgreSQL y PostGIS
+
+Persistencia inicial en `packages/database`, Docker Compose aislado, migraciones, datos demo y consultas de cercanía. Consultar [el alcance y las instrucciones de operación](01.4-postgresql-postgis.md). Se presenta para revisión antes de integrar.
 
 ## Entregas de infraestructura
 

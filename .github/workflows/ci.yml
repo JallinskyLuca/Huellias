@@ -29,6 +29,10 @@ jobs:
       - run: npm run check
       - name: Probar contratos HTTP y configuración de la API
         run: npm run test:api
+      - name: Probar validación de consultas de base
+        run: npm run test:db:unit
+      - name: Probar PostgreSQL y PostGIS desde cero con Docker
+        run: npm run test:db
       - name: Instalar Chrome para Playwright
         run: npx playwright install --with-deps chrome
       - name: Probar la web de producción

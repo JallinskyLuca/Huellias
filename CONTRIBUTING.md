@@ -36,3 +36,9 @@ La API escucha en 127.0.0.1:3001. Copiá `apps/api/.env.example` a `apps/api/.en
 Creá una rama `feature/nombre` o `fix/nombre` desde `main`. Mantené cada cambio dentro del alcance de una entrega. Prepará un pull request con el comportamiento final, pruebas, documentación y limitaciones. El responsable valida antes de integrar la entrega. La etiqueta v0.2.0 corresponde al cierre de toda la etapa 01.
 
 Las referencias históricas de `design/stitch` se conservan sin aplicarles el formato automático. Actualizá las decisiones de arquitectura cuando cambien la estructura o los contratos del proyecto.
+
+## PostgreSQL y PostGIS
+
+El paquete de persistencia está en packages/database. Para cambios SQL, ejecutar npm run test:db además de npm run check y npm test. La integración requiere Docker y crea una base temporal independiente. No usar un reset del volumen de desarrollo para resolver errores.
+
+Iniciar el entorno con npm run db:up, migrar con npm run db:migrate, cargar ejemplos con npm run db:seed y verificar con npm run db:check. El comando npm run db:down conserva el volumen. Las migraciones aplicadas no se editan. Consultar docs/01-arquitectura/01.4-postgresql-postgis.md para configuración, permisos y reversión.

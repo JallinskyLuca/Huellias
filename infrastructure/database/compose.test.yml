@@ -1,0 +1,20 @@
+name: huellia-db-test
+services:
+  postgres:
+    image: postgis/postgis:18-3.7@sha256:d15ce49573815bae77db4299ef43571efe5cb334eb9002a761492b6ce3f21269
+    environment:
+      POSTGRES_USER: huellia_owner
+      POSTGRES_DB: ${DB_NAME:?Falta DB_NAME}
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?Falta DB_OWNER_PASSWORD}
+      APP_DB_PASSWORD: ${DB_APP_PASSWORD:?Falta DB_APP_PASSWORD}
+    ports:
+      - "127.0.0.1:${DB_PORT:?Falta DB_PORT}:5432"
+    tmpfs:
+      - /var/lib/postgresql
+    volumes:
+      - ./init/20-app-role.sql:/docker-entrypoint-initdb.d/20-app-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U huellia_owner -d "$$POSTGRES_DB"']
+      interval: 2s
+      timeout: 3s
+      retries: 30
